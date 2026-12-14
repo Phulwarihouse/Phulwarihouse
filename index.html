@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Phulwari House Shop</title>
 <meta name="claude:search" content="Prototype of The Phulwari House website as a cabinet of curiosities. Visitors open a shop door, then click illustrated objects in a cabinet (an ink bottle, a ribboned box, a specimen drawer, a bell jar, a seed packet, a sealed envelope) and each zooms open into a page about the studio's services, work, process or contact letter. Warm White, sage, rose coral and plum, flat illustrations with fine ink lines.">
-<link rel="icon" href="img/flower.png">
+<meta name="description" content="The Phulwari House is an independent creative studio in Bhopal: communication design, reports, pitch decks and brand identity, and bespoke events and celebrations.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="img/door-frame.webp" as="image" imagesrcset="img/door-frame-s.webp 640w, img/door-frame.webp 1024w" imagesizes="(max-width:820px) 85vw, 38vw" fetchpriority="high">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE warm, curious, unhurried: a shop you wander through
@@ -18,6 +18,9 @@
    COLOUR Warm White room, deep forest cabinet, sage drawers, rose coral, blush, plum; Garden theme after dark in Bhopal
    TYPE Archivo for names, Newsreader for reading, Plex Mono for catalogue tags, Pinyon Script for notes
    LAYOUT one screen: door, then cabinet; each object zooms into a deckled paper page. phone: cabinet becomes a shelf */
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:300 500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 :root{color-scheme:light;
@@ -994,11 +997,11 @@ body{overflow-x:hidden;overflow-y:auto}
 <div class="portal" id="portal">
 <div class="hole" id="hole">
 <span class="spill" aria-hidden="true"></span>
-<div class="dl l"><img src="img/door-left.webp" alt=""><i></i></div>
-<div class="dl r"><img src="img/door-right.webp" alt=""><i></i></div>
+<div class="dl l"><img src="img/door-left.webp" fetchpriority="high" alt=""><i></i></div>
+<div class="dl r"><img src="img/door-right.webp" fetchpriority="high" alt=""><i></i></div>
 <span class="gap" aria-hidden="true"></span>
 </div>
-<img class="frm" src="img/door-frame.webp" alt="A carved teak doorway with The Phulwari House on the fanlight">
+<img class="frm" src="img/door-frame.webp" srcset="img/door-frame-s.webp 640w, img/door-frame.webp 1024w" sizes="(max-width:820px) 85vw, 38vw" fetchpriority="high" alt="A carved teak doorway with The Phulwari House on the fanlight">
 <button class="enter" id="enter" aria-label="Open the doors and enter The Phulwari House"></button>
 </div>
 <p class="cap"><b>Bhopal · Independent Creative Studio</b>Click the door to come in.</p>
@@ -1007,7 +1010,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <!-- the room -->
 <div class="room" id="room" aria-hidden="true">
 <div class="bar">
-<img class="wmk" src="img/wordmark.png" alt="The Phulwari House">
+<img class="wmk" src="img/wordmark.webp" alt="The Phulwari House">
 <span class="brass" id="clock">The shop is open</span>
 <div class="tools">
 <button id="catBtn" aria-expanded="false" aria-controls="cat">Shop Catalogue</button><span class="orn" aria-hidden="true"></span>
@@ -1020,14 +1023,14 @@ body{overflow-x:hidden;overflow-y:auto}
 <div class="cab">
 <picture><source media="(max-width: 820px)" srcset="img/cabinet-tall.webp"><img class="cabimg" src="img/cabinet-wide.webp" alt="A carved deep-green cabinet painted with gold flowers, with eight arched niches"></picture>
 <div class="body" id="cabinet">
-<div class="cell"><button class="obj" data-open="communicate" aria-label="Ink bottle and nib: Creative and Communication Services"><img class="photo" src="img/obj-ink.webp" alt=""></button><span class="label tag"><span class="ln">No. 01 · Ink &amp; Nib · </span>Communication</span></div>
-<div class="cell"><button class="obj" data-open="celebrate" aria-label="Ribboned box: Events and Bespoke Experiences"><img class="photo" src="img/obj-box.webp" alt=""></button><span class="label tag"><span class="ln">No. 02 · Silk &amp; Board · </span>Experiences</span></div>
-<div class="cell"><button class="obj" data-open="work" aria-label="Drawer of specimen cards: Work"><img class="photo" src="img/obj-drawer.webp" alt=""></button><span class="label tag"><span class="ln">No. 03 · Drawer &amp; Card · </span>Work</span></div>
-<div class="cell"><button class="obj" data-open="studio" aria-label="Bell jar with a pressed flower: the Studio"><img class="photo" src="img/obj-jar.webp" alt=""></button><span class="label tag"><span class="ln">No. 04 · Glass &amp; Petal · </span>Studio</span></div>
-<div class="cell"><button class="obj" data-open="process" aria-label="Seed packet: how we work"><img class="photo" src="img/obj-seed.webp" alt=""></button><span class="label tag"><span class="ln">No. 05 · Paper &amp; Seed · </span>Process</span></div>
-<div class="cell"><button class="obj" data-open="contact" aria-label="Sealed envelope: write to us"><img class="photo" src="img/obj-env.webp" alt=""></button><span class="label tag"><span class="ln">No. 06 · Wax &amp; Paper · </span>Write to us</span></div>
-<div class="cell"><button class="obj" data-open="journal" aria-label="Postcards: the journal"><img class="photo" src="img/obj-cards.webp" alt=""></button><span class="label tag"><span class="ln">No. 07 · Postcards · </span>Journal</span></div>
-<div class="cell"><button class="obj" id="candle" aria-label="Candle: dim or raise the lights"><img class="photo lit" src="img/obj-candle-lit.webp" alt=""><img class="photo out" src="img/obj-candle-out.webp" alt=""><svg class="smoke" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="smg" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="0"><stop offset="0" stop-color="#6e6862" stop-opacity=".85"/><stop offset=".55" stop-color="#7a746e" stop-opacity=".45"/><stop offset="1" stop-color="#857f79" stop-opacity="0"/></linearGradient></defs><path class="s1" d="M50 200C46 184 56 172 50 156S40 126 52 104 62 66 46 40 40 12 54 0"/><path class="s2" d="M50 200C54 186 44 170 51 150S62 120 47 98 38 62 56 36 62 14 46 0"/><path class="s3" d="M50 200C47 182 55 168 49 146S43 112 55 90 58 52 44 30 50 8 58 0"/></svg></button><span class="label tag"><span class="ln">No. 08 · Wax &amp; Wick · </span>Lights</span></div>
+<div class="cell"><button class="obj" data-open="communicate" aria-label="Ink bottle and nib: Creative and Communication Services"><img class="photo" src="img/obj-ink.webp" srcset="img/obj-ink-s.webp 400w, img/obj-ink.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 01 · Ink &amp; Nib · </span>Communication</span></div>
+<div class="cell"><button class="obj" data-open="celebrate" aria-label="Ribboned box: Events and Bespoke Experiences"><img class="photo" src="img/obj-box.webp" srcset="img/obj-box-s.webp 400w, img/obj-box.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 02 · Silk &amp; Board · </span>Experiences</span></div>
+<div class="cell"><button class="obj" data-open="work" aria-label="Drawer of specimen cards: Work"><img class="photo" src="img/obj-drawer.webp" srcset="img/obj-drawer-s.webp 400w, img/obj-drawer.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 03 · Drawer &amp; Card · </span>Work</span></div>
+<div class="cell"><button class="obj" data-open="studio" aria-label="Bell jar with a pressed flower: the Studio"><img class="photo" src="img/obj-jar.webp" srcset="img/obj-jar-s.webp 400w, img/obj-jar.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 04 · Glass &amp; Petal · </span>Studio</span></div>
+<div class="cell"><button class="obj" data-open="process" aria-label="Seed packet: how we work"><img class="photo" src="img/obj-seed.webp" srcset="img/obj-seed-s.webp 400w, img/obj-seed.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 05 · Paper &amp; Seed · </span>Process</span></div>
+<div class="cell"><button class="obj" data-open="contact" aria-label="Sealed envelope: write to us"><img class="photo" src="img/obj-env.webp" srcset="img/obj-env-s.webp 400w, img/obj-env.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 06 · Wax &amp; Paper · </span>Write to us</span></div>
+<div class="cell"><button class="obj" data-open="journal" aria-label="Postcards: the journal"><img class="photo" src="img/obj-cards.webp" srcset="img/obj-cards-s.webp 400w, img/obj-cards.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""></button><span class="label tag"><span class="ln">No. 07 · Postcards · </span>Journal</span></div>
+<div class="cell"><button class="obj" id="candle" aria-label="Candle: dim or raise the lights"><img class="photo lit" src="img/obj-candle-lit.webp" srcset="img/obj-candle-lit-s.webp 400w, img/obj-candle-lit.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""><img class="photo out" src="img/obj-candle-out.webp" srcset="img/obj-candle-out-s.webp 400w, img/obj-candle-out.webp 900w" sizes="(max-width:820px) 24vw, 9vw" alt=""><svg class="smoke" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="smg" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="0"><stop offset="0" stop-color="#6e6862" stop-opacity=".85"/><stop offset=".55" stop-color="#7a746e" stop-opacity=".45"/><stop offset="1" stop-color="#857f79" stop-opacity="0"/></linearGradient></defs><path class="s1" d="M50 200C46 184 56 172 50 156S40 126 52 104 62 66 46 40 40 12 54 0"/><path class="s2" d="M50 200C54 186 44 170 51 150S62 120 47 98 38 62 56 36 62 14 46 0"/><path class="s3" d="M50 200C47 182 55 168 49 146S43 112 55 90 58 52 44 30 50 8 58 0"/></svg></button><span class="label tag"><span class="ln">No. 08 · Wax &amp; Wick · </span>Lights</span></div>
 </div>
 <button class="key" data-open="key" aria-label="A small brass key on a hook"><img class="hk" src="img/key-hook.webp" alt=""><img class="kk" src="img/key-swing.webp" alt=""></button>
 </div>
@@ -1054,7 +1057,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <!-- pages -->
 <section class="page scene n1 nx c1" id="p-communicate" hidden role="dialog" aria-modal="true" aria-label="Creative and Communication Services">
 <div class="desk" aria-hidden="true"><img class="stain tl" data-src="img/n1-ink-corner.webp" alt=""><img class="stain br" data-src="img/n1-ink-edge.webp" alt=""></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 01</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 01</span></div>
 <div class="in">
 <div class="hero">
 <div class="bottle" aria-hidden="true"><img data-land data-src="img/obj-ink.webp" alt=""></div>
@@ -1084,7 +1087,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <p class="kick">Write to us</p>
 <h3>Have a report to shape, a brand to build or a story to tell?</h3>
 <p>Tell us about it, and we will write back.</p>
-<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.png" alt=""><span>Seal a letter to us</span></button>
+<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.webp" alt=""><span>Seal a letter to us</span></button>
 </div>
 </section>
 <p class="homeward"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button></p>
@@ -1093,7 +1096,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <section class="page scene n1 n2 nx" id="p-celebrate" hidden role="dialog" aria-modal="true" aria-label="Events and Bespoke Experiences">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 02</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 02</span></div>
 <div class="in">
 <div class="hero">
 <div class="gift bigbox">
@@ -1138,7 +1141,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <p class="kick">Kindly reply</p>
 <h3>Tell us the date, the guests and the feeling you&rsquo;re after.</h3>
 <p>We&rsquo;ll write back with a first sketch.</p>
-<button class="sealbtn" data-open="contact" data-kind="event"><img data-src="img/seal.png" alt=""><span>Reserve your date</span></button>
+<button class="sealbtn" data-open="contact" data-kind="event"><img data-src="img/seal.webp" alt=""><span>Reserve your date</span></button>
 </div>
 </section>
 <p class="homeward"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button></p>
@@ -1147,7 +1150,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <section class="page scene n1 n3" id="p-work" hidden role="dialog" aria-modal="true" aria-label="Selected work">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 03</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 03</span></div>
 <div class="in">
 <div class="top">
 <header class="lead">
@@ -1169,7 +1172,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <section class="page scene n1 n4" id="p-studio" hidden role="dialog" aria-modal="true" aria-label="The studio">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 04</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 04</span></div>
 <div class="in">
 <div class="hero gift">
 <div class="jar" aria-hidden="true">
@@ -1195,7 +1198,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <p class="kick">The founder</p>
 <h3>Anushree</h3>
 <p class="role">Founder, Creative Director</p>
-<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.png" alt=""><span>Write to the studio</span></button>
+<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.webp" alt=""><span>Write to the studio</span></button>
 </div>
 </section>
 <p class="homeward"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button></p>
@@ -1204,7 +1207,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <section class="page scene n1 n5" id="p-process" hidden role="dialog" aria-modal="true" aria-label="How we work">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 05</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 05</span></div>
 <div class="in">
 <div class="hero gift">
 <div class="pk" aria-hidden="true">
@@ -1230,7 +1233,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <p>Our pitch deck gathers the studio, the work and the way we do it into one bound little book, to read at your own pace.</p>
 <div class="acts">
 <span class="soon" aria-disabled="true">Pitch deck &middot; download soon</span>
-<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.png" alt=""><span>Start a project</span></button>
+<button class="sealbtn" data-open="contact" data-kind="design"><img data-src="img/seal.webp" alt=""><span>Start a project</span></button>
 </div>
 </div>
 </section>
@@ -1240,7 +1243,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <section class="page scene n1 n6" id="p-contact" hidden role="dialog" aria-modal="true" aria-label="Write to us">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 06</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 06</span></div>
 <div class="in">
 <div class="hero gift">
 <div class="bun" aria-hidden="true"><img data-land data-fit=".132,.922,.461,.034,.956,.493" data-src="img/n6-bundle.webp" alt=""></div>
@@ -1282,7 +1285,7 @@ I&rsquo;d like your help with <select class="fl" id="kd" aria-label="What it is 
 
 <section class="page scene n1 n7" id="p-journal" hidden role="dialog" aria-modal="true" aria-label="The journal">
 <div class="desk" aria-hidden="true"></div>
-<div class="x"><img class="mark" data-src="img/wordmark.png" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 07</span></div>
+<div class="x"><img class="mark" data-src="img/wordmark.webp" alt="Phulwari House"><button data-close><span aria-hidden="true">&larr;</span> Back to the Cabinet</button><span class="no">No. 07</span></div>
 <div class="in">
 <div class="hero gift">
 <div class="bdl" aria-hidden="true"><img class="tied" data-land data-fit=".058,.929,.593,.032,.979,.512" data-src="img/n7-bundle.webp" alt=""><img class="untied" data-src="img/n7-bundle-open.webp" alt=""></div>
@@ -1366,10 +1369,10 @@ document.addEventListener('pointerdown',e=>{if(!cat.hidden&&!cat.contains(e.targ
 
 /* work drawer */
 const projects=[
- {img:'deck.jpg',t:'Reading rooms for every district',m:'Pitch deck · Programme proposal',n:'for a district library programme',r:-2,d:'A twelve-slide proposal that had to make a case in ten minutes: the need, the plan, the reach. One idea per slide, numbers set large, and a closing slide the room remembered.'},
- {img:'social.jpg',t:'Grow what you eat',m:'Campaign · Social media',n:'school gardens, monsoon',r:1.5,d:'A season-long campaign for school gardens: posters, a leaflet and a run of social posts, all built from one block-and-circle system so every piece felt like part of the same garden.'},
- {img:'suite.jpg',t:'Meera & Kabir',m:'Event stationery · Paper, wax, ribbon',n:'three days, one suite',r:-1,d:'Invitations, reply cards, place cards and signage for a three-day wedding, sealed in wax and tied in plum ribbon. Every guest name lettered by hand.'},
- {img:'cards.jpg',t:'A studio identity',m:'Brand identity · Business cards',n:'our own cards',r:2,d:'Business cards and stationery for a small studio: a hand-written wordmark on Warm White, and a sage reverse with a single cream flower.'}];
+ {img:'deck.webp',t:'Reading rooms for every district',m:'Pitch deck · Programme proposal',n:'for a district library programme',r:-2,d:'A twelve-slide proposal that had to make a case in ten minutes: the need, the plan, the reach. One idea per slide, numbers set large, and a closing slide the room remembered.'},
+ {img:'social.webp',t:'Grow what you eat',m:'Campaign · Social media',n:'school gardens, monsoon',r:1.5,d:'A season-long campaign for school gardens: posters, a leaflet and a run of social posts, all built from one block-and-circle system so every piece felt like part of the same garden.'},
+ {img:'suite.webp',t:'Meera & Kabir',m:'Event stationery · Paper, wax, ribbon',n:'three days, one suite',r:-1,d:'Invitations, reply cards, place cards and signage for a three-day wedding, sealed in wax and tied in plum ribbon. Every guest name lettered by hand.'},
+ {img:'cards.webp',t:'A studio identity',m:'Brand identity · Business cards',n:'our own cards',r:2,d:'Business cards and stationery for a small studio: a hand-written wordmark on Warm White, and a sage reverse with a single cream flower.'}];
 const reel=$('#reel'),pad2=n=>String(n).padStart(2,'0');
 reel.innerHTML=projects.map((p,i)=>`<figure class="slide" data-i="${i}" style="--dl:${(.3+i*.1).toFixed(2)}s" aria-roledescription="slide" aria-label="${i+1} of ${projects.length}: ${p.t}"><img loading="lazy" src="img/${p.img}" alt="${p.t}, ${p.m}" draggable="false"></figure>`).join('')+'<span class="tail" aria-hidden="true"></span>';
 $('#reelIdx').innerHTML=projects.map((p,i)=>`<li><button data-i="${i}">${p.t}</button></li>`).join('');
@@ -1381,7 +1384,7 @@ function setOn(i,quiet){if(i===onI)return;onI=i;const p=projects[i];
   slides.forEach((s,k)=>s.classList.toggle('on',k===i));
   $$('#reelIdx button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   $('#reelNo').textContent='No. '+pad2(i+1);$('#reelPrev').disabled=i===0;$('#reelNext').disabled=i===projects.length-1;
-  const ab=$('#reelAbout');ab.innerHTML=`<div><p class="kick">${p.m}</p><h3>${p.t}</h3><p class="note">${p.n}</p></div><div class="txt"><p>${p.d}</p><button class="sealbtn" data-open="contact" data-kind="design"><img src="img/seal.png" alt=""><span>Ask about work like this</span></button></div>`;
+  const ab=$('#reelAbout');ab.innerHTML=`<div><p class="kick">${p.m}</p><h3>${p.t}</h3><p class="note">${p.n}</p></div><div class="txt"><p>${p.d}</p><button class="sealbtn" data-open="contact" data-kind="design"><img src="img/seal.webp" alt=""><span>Ask about work like this</span></button></div>`;
   ab.classList.remove('swap');void ab.offsetWidth;if(!calm&&!quiet)ab.classList.add('swap')}
 function goTo(i){i=Math.max(0,Math.min(projects.length-1,i));const pl=parseFloat(getComputedStyle(reel).scrollPaddingLeft)||0;
   reel.scrollTo({left:slides[i].offsetLeft-reel.offsetLeft-pl,behavior:calm?'auto':'smooth'});setOn(i);play('paper')}
@@ -1426,15 +1429,15 @@ function shelf(pg,items){
  new MutationObserver(()=>{if(!P.hidden){tl();R.scrollLeft=0;on=-1;set(0,true)}}).observe(P,{attributes:true,attributeFilter:['hidden']});
  set(0,true)}
 shelf('#p-communicate',[
- {img:'report.jpg',t:'Water, village by village',m:'Annual report · Publication',n:'a year of field work, in print',d:'An annual report for a water programme: the year in brief, the numbers that mattered, and the stories behind them, set so a reader can find their way in a minute or linger for an hour.'},
- {img:'deck.jpg',t:'Reading rooms for every district',m:'Pitch deck · Programme proposal',n:'twelve slides, ten minutes',d:'A proposal that had to make its case quickly: the need, the plan, the reach. One idea per slide, the numbers set large enough to remember.'},
- {img:'social.jpg',t:'Grow what you eat',m:'Campaign · Social media',n:'school gardens, monsoon',d:'Posters, a leaflet and a run of social posts for school gardens, all built from one simple system so every piece felt like part of the same season.'},
- {img:'cards.jpg',t:'A studio identity',m:'Brand identity · Stationery',n:'our own cards',d:'A hand-written wordmark on Warm White, with a sage reverse and a single cream flower.'}]);
+ {img:'report.webp',t:'Water, village by village',m:'Annual report · Publication',n:'a year of field work, in print',d:'An annual report for a water programme: the year in brief, the numbers that mattered, and the stories behind them, set so a reader can find their way in a minute or linger for an hour.'},
+ {img:'deck.webp',t:'Reading rooms for every district',m:'Pitch deck · Programme proposal',n:'twelve slides, ten minutes',d:'A proposal that had to make its case quickly: the need, the plan, the reach. One idea per slide, the numbers set large enough to remember.'},
+ {img:'social.webp',t:'Grow what you eat',m:'Campaign · Social media',n:'school gardens, monsoon',d:'Posters, a leaflet and a run of social posts for school gardens, all built from one simple system so every piece felt like part of the same season.'},
+ {img:'cards.webp',t:'A studio identity',m:'Brand identity · Stationery',n:'our own cards',d:'A hand-written wordmark on Warm White, with a sage reverse and a single cream flower.'}]);
 shelf('#p-celebrate',[
- {img:'table.jpg',t:'A long table for family',m:'Tablescape · Dinner',n:'blush, sage and candlelight',d:'A table dressed down its length in sage, with scattered petals, low candles and a hand-lettered card at every plate.'},
- {img:'suite.jpg',t:'Meera & Kabir',m:'Event stationery · Paper, wax, ribbon',n:'three days, one suite',d:'Invitations, reply cards and signage for a three-day wedding, sealed in wax and tied in plum ribbon.'},
- {img:'ev-seal.jpg',t:'Sealed by hand',m:'Invitations · Wax and paper',n:'every envelope, one by one',d:'The details guests hold first: the weight of the envelope, the colour of the wax, the flower pressed into it.'},
- {img:'ev-place.jpg',t:'A name at every plate',m:'Place cards · Hand lettering',n:'so everyone has a seat',d:'Place cards lettered by hand, so each guest finds their seat, and knows they were expected.'}]);
+ {img:'table.webp',t:'A long table for family',m:'Tablescape · Dinner',n:'blush, sage and candlelight',d:'A table dressed down its length in sage, with scattered petals, low candles and a hand-lettered card at every plate.'},
+ {img:'suite.webp',t:'Meera & Kabir',m:'Event stationery · Paper, wax, ribbon',n:'three days, one suite',d:'Invitations, reply cards and signage for a three-day wedding, sealed in wax and tied in plum ribbon.'},
+ {img:'ev-seal.webp',t:'Sealed by hand',m:'Invitations · Wax and paper',n:'every envelope, one by one',d:'The details guests hold first: the weight of the envelope, the colour of the wax, the flower pressed into it.'},
+ {img:'ev-place.webp',t:'A name at every plate',m:'Place cards · Hand lettering',n:'so everyone has a seat',d:'Place cards lettered by hand, so each guest finds their seat, and knows they were expected.'}]);
 /* No. 07: the journal postcards drift past on a loop. Swap `journal` for posts from Medium later:
    each entry takes a title, a line, and (when real) a link. */
 (()=>{
@@ -1452,7 +1455,7 @@ const kinds=[
 const tr=$('#jTrack'),drift=tr.parentElement;
 const card=(j,i)=>{const k=kinds[i%3],el=document.createElement('article');el.className='pc';
   el.style.cssText=`--ar:${k.ar};--div:${k.div};--sx:${k.sx};--sy:${k.sy};--sw:${k.sw};--sh:${k.sh};--l1:${k.l1};--l2:${k.l2};--rt:${[-1.6,1.1,-.6,1.5,-1.1,.7][i%6]}deg;--dy:${[0,14,-8,10,-4,6][i%6]}px`;
-  el.innerHTML=`<img class="bg" loading="lazy" src="img/n7-card-${k.img}.webp" alt=""><div class="msg"><p class="num">No. ${String(i+1).padStart(2,'0')}</p><h3></h3><p class="tease"></p></div><img class="stamp" loading="lazy" src="img/n7-stamp-${i%3+1}.webp" alt=""><div class="pm" aria-hidden="true"><img src="img/n7-postmark.webp" alt=""><span>${j.url?'Posted':'Arriving<br>soon'}</span></div><span class="to" aria-hidden="true">The Phulwari House Journal</span><span class="to to2" aria-hidden="true">Bhopal</span>`;
+  el.innerHTML=`<img class="bg" loading="lazy" src="img/n7-card-${k.img}.webp" alt=""><div class="msg"><p class="num">No. ${String(i+1).padStart(2,'0')}</p><h3></h3><p class="tease"></p></div><img class="stamp" loading="lazy" src="img/n7-stamp-${i%3+1}.webp" alt=""><div class="pm" aria-hidden="true"><img loading="lazy" src="img/n7-postmark.webp" alt=""><span>${j.url?'Posted':'Arriving<br>soon'}</span></div><span class="to" aria-hidden="true">The Phulwari House Journal</span><span class="to to2" aria-hidden="true">Bhopal</span>`;
   el.querySelector('h3').textContent=j.t;el.querySelector('.tease').textContent=j.d;
   if(j.url){const a=document.createElement('a');a.href=j.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Read '+j.t+' on Medium');el.append(a)}
   return el};
@@ -1519,7 +1522,7 @@ function emblemOf(p,img){const land=p.querySelector('[data-land]');if(land)retur
   if(t&&!e){e=document.createElement('img');e.className='emb';e.alt='';t.prepend(e)}
   if(e&&img&&e.getAttribute('src')!==img.getAttribute('src'))e.src=img.getAttribute('src');return e}
 /* bridge geometry: one picture at its largest size, moved with translate + scale only */
-function bridgeFrom(img){bimg.src=img.currentSrc||img.src;const a=(img.naturalWidth||1)/(img.naturalHeight||1);
+function bridgeFrom(img){bimg.src=innerWidth>820?img.src:(img.currentSrc||img.src);const a=(img.naturalWidth||1)/(img.naturalHeight||1);
   let H=Math.min(innerHeight*.44,440),W=H*a;if(W>innerWidth*.62){W=innerWidth*.62;H=W/a}
   bridge.style.width=W+'px';bridge.style.height=H+'px';return {W,H}}
 const at=(r,B,lift=0)=>`translate3d(${r.x}px,${r.y-lift}px,0) scale(${r.w/B.W})`;
@@ -1565,7 +1568,7 @@ function wake(p){if(!p||p.dataset.woke)return;p.dataset.woke=1;
   p.querySelectorAll('[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});
   p.querySelectorAll('[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}
 document.querySelectorAll('[data-open]').forEach(o=>['pointerenter','focus','touchstart'].forEach(ev=>
-  o.addEventListener(ev,()=>wake(document.getElementById('p-'+o.dataset.open)),{passive:true})));
+  o.addEventListener(ev,()=>{wake(document.getElementById('p-'+o.dataset.open));if(innerWidth>820&&!o.dataset.big){o.dataset.big=1;o.querySelectorAll('img[srcset]').forEach(i=>{const x=new Image();x.src=i.src})}},{passive:true})));
 addEventListener('load',()=>setTimeout(()=>{const ps=[...document.querySelectorAll('section.page')];
   (function next(){const p=ps.shift();if(!p)return;wake(p);setTimeout(next,1200)})()},2500));
 function openPage(id,from){
@@ -1722,7 +1725,7 @@ function sDraw(){cx+=(tx-cx)*(calm?1:.32);cy+=(ty-cy)*(calm?1:.32);const w=stamp
 function sMove(x,y,jump){tx=x;ty=y;if(jump){cx=x;cy=y}stamper.classList.add('live');if(!sRaf)sRaf=requestAnimationFrame(sDraw)}
 addEventListener('pointermove',e=>{if(!document.body.classList.contains('stamping'))return;stamper.classList.toggle('off',!!e.target.closest('.tools'));if(e.pointerType==='mouse')sMove(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',e=>{if(document.body.classList.contains('stamping')&&e.pointerType!=='mouse'&&!e.target.closest('.tools')){clearTimeout(sHide);stamper.classList.remove('off');sMove(e.clientX,e.clientY,true);sHide=setTimeout(()=>stamper.classList.remove('live'),1100)}},{passive:true});
-function placeSeal(x,y){const s=document.createElement('img');s.src='img/seal.png';s.alt='';s.className='stamp';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--r',(Math.random()*50-25)+'deg');
+function placeSeal(x,y){const s=document.createElement('img');s.src='img/seal.webp';s.alt='';s.className='stamp';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--r',(Math.random()*50-25)+'deg');
   document.body.append(s);play('thud');if(++stamps>14){document.querySelector('.stamp').remove();stamps--}}
 addEventListener('click',e=>{
   if(!document.body.classList.contains('stamping')||e.target.closest('.tools'))return;
