@@ -123,10 +123,14 @@ img{display:block;max-width:100%}
 .portal .fern{left:-31%;width:41%}
 .portal .jas{right:-29%;width:37%}
 .portal .dbell{left:91.5%;top:29%;width:14.5%;aspect-ratio:260/535;filter:drop-shadow(8px 7px 6px rgba(60,30,12,.32))}
-.dbell img{position:absolute;left:0;width:100%;display:block}
+.portal .dbell{pointer-events:auto;z-index:7;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dbell:focus-visible{outline:1px dashed #6b3a1e;outline-offset:4px}
+.dbell img{position:absolute;left:0;width:100%;display:block;pointer-events:none}
 .dbell .bt{top:0}
 .dbell .bs{top:36.48%;transform-origin:49.4% 0}
 .portal:hover .dbell .bs,.portal:focus-within .dbell .bs{animation:dbsw 1.4s ease-in-out}
+.portal .dbell.ring .bs{animation:dbring 2.2s cubic-bezier(.3,.6,.4,1)}
+@keyframes dbring{0%{transform:rotate(0)}10%{transform:rotate(17deg)}24%{transform:rotate(-14deg)}38%{transform:rotate(10deg)}52%{transform:rotate(-7deg)}66%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @keyframes dbsw{18%{transform:rotate(14deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-2.5deg)}}
 .door .cap{position:absolute;left:0;right:0;top:var(--capy,88vh);transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:16px;margin:0;
  font:italic 400 clamp(20px,1.9vw,27px)/1.2 var(--N);color:#4A1A26;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,238,218,.55),0 0 16px rgba(255,236,214,.8);pointer-events:none;transition:opacity .4s ease}
@@ -1042,7 +1046,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <img class="frm" src="img/door-frame.webp" srcset="img/door-frame-s.webp 640w, img/door-frame.webp 1024w" sizes="(max-width:820px) 85vw, 38vw" fetchpriority="high" alt="A carved teak doorway with The Phulwari House on the fanlight">
 <button class="enter" id="enter" aria-label="Open the doors and enter The Phulwari House"></button>
 <img class="roses" src="img/door-roses.webp" alt="" aria-hidden="true">
-<span class="dbell" aria-hidden="true"><img class="bt" src="img/door-bell-top.webp" alt=""><img class="bs" src="img/door-bell-swing.webp" alt=""></span>
+<button class="dbell" id="bell" type="button" aria-label="Ring the bell"><img class="bt" src="img/door-bell-top.webp" alt=""><img class="bs" src="img/door-bell-swing.webp" alt=""></button>
 <img class="pot fern" src="img/door-fern.webp" alt="" aria-hidden="true">
 <img class="pot jas" src="img/door-jasmine.webp" alt="" aria-hidden="true">
 </div>
@@ -1400,6 +1404,10 @@ function enter(){
 }
 $('#enter').addEventListener('click',enter);
 $('#enter').addEventListener('mouseenter',()=>play('bell'));
+/* the bell rings when you touch it, and the door stays shut */
+const bell=$('#bell'),ring=()=>{const c=ctx();c.resume();[[880,3.2,.14],[1324,2.4,.07],[2210,1.5,.04],[3080,.9,.025]].forEach(([f,d,g],i)=>tone(f,d,g,'sine',i*.004))};
+bell.addEventListener('click',e=>{e.stopPropagation();try{ring()}catch(_){}if(calm)return;bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring')});
+bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
 
 /* the wall covers the screen, the door stands on its step, and the doorway stays open to the room behind */
 (()=>{const wall=$('#wall'),portal=$('#portal'),hole=$('#hole'),cap=$('#door .cap'),tallQ=matchMedia('(max-aspect-ratio: 4/5)');
