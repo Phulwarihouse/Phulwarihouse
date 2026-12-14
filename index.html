@@ -9,6 +9,8 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="img/door-frame.webp" as="image" imagesrcset="img/door-frame-s.webp 640w, img/door-frame.webp 1024w" imagesizes="(max-width:820px) 85vw, 38vw" fetchpriority="high">
+<link rel="preload" href="img/garden-scene-wide.webp" as="image" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
+<link rel="preload" href="img/garden-scene-tall.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -107,21 +109,23 @@ img{display:block;max-width:100%}
 .door.gone{opacity:0}
 :root:not(.entered) .glow{opacity:0}
 
-/* the garden wall: plaster, a stone step, climbing roses, two pots and a shop bell */
-.door{overflow:hidden;justify-content:flex-end;gap:0;padding:0 0 15vh}
-.portal{height:min(70vh,820px)}
+/* the secret garden: a stone niche in an overgrown wall, the door set into it, roses over it, a lantern and a bell either side */
+.door{overflow:hidden;display:block;padding:0}
+.portal{position:absolute;left:calc(50% - 160px);top:18vh;width:320px;height:auto;max-width:none;aspect-ratio:1024/1536;z-index:2}
 .hole{box-shadow:none}
-.wall{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#E9D7BF;pointer-events:none;
+.wall{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#55643F;pointer-events:none;
  -webkit-mask:linear-gradient(#000 0 0) var(--hx,-9px) var(--hy,-9px)/var(--hw,1px) var(--hh,1px) no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
  mask:linear-gradient(#000 0 0) var(--hx,-9px) var(--hy,-9px)/var(--hw,1px) var(--hh,1px) no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
 .wall img{display:block;width:100%;height:100%}
-.frm{filter:drop-shadow(12px 9px 14px rgba(74,38,16,.34))}
-.portal .roses,.portal .pot,.portal .dbell{position:absolute;z-index:5;pointer-events:none}
-.portal .roses{left:-3%;top:-3.5%;width:74%;transform-origin:34% 6%;filter:drop-shadow(7px 9px 7px rgba(70,34,14,.28));animation:rsw 7s ease-in-out infinite alternate}
-@keyframes rsw{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
-.portal .pot{bottom:.6%;filter:drop-shadow(12px 7px 9px rgba(70,34,14,.34))}
-.portal .fern{left:-31%;width:41%}
-.portal .jas{right:-29%;width:37%}
+.frm{filter:drop-shadow(10px 10px 14px rgba(40,30,12,.42))}
+.portal .garland,.portal .lantern,.portal .dbell,.portal .gpetals{position:absolute;pointer-events:none}
+.portal .garland{z-index:5;left:-22.5%;top:-16.5%;width:145%;max-width:none;transform-origin:50% 8%;filter:drop-shadow(6px 10px 8px rgba(30,30,10,.32));animation:gsw 9s ease-in-out infinite alternate}
+@keyframes gsw{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
+.portal .lantern{z-index:6;left:-8%;top:27%;width:14%;aspect-ratio:420/960;filter:drop-shadow(8px 8px 7px rgba(40,24,10,.38))}
+.lantern img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lantern .ll{animation:candle 4.2s ease-in-out infinite}
+.lantern::after{content:"";position:absolute;left:-90%;right:-90%;top:30%;height:80%;background:radial-gradient(closest-side,rgba(255,200,120,.42),rgba(255,200,120,0));mix-blend-mode:screen;animation:candle 4.2s ease-in-out infinite}
+@keyframes candle{0%,100%{opacity:1}18%{opacity:.82}24%{opacity:.97}47%{opacity:.86}63%{opacity:1}78%{opacity:.8}86%{opacity:.94}}
 .portal .dbell{left:91.5%;top:29%;width:14.5%;aspect-ratio:260/535;filter:drop-shadow(8px 7px 6px rgba(60,30,12,.32))}
 .portal .dbell{pointer-events:auto;z-index:7;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dbell:focus-visible{outline:1px dashed #6b3a1e;outline-offset:4px}
@@ -132,22 +136,46 @@ img{display:block;max-width:100%}
 .portal .dbell.ring .bs{animation:dbring 2.2s cubic-bezier(.3,.6,.4,1)}
 @keyframes dbring{0%{transform:rotate(0)}10%{transform:rotate(17deg)}24%{transform:rotate(-14deg)}38%{transform:rotate(10deg)}52%{transform:rotate(-7deg)}66%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 @keyframes dbsw{18%{transform:rotate(14deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-2.5deg)}}
-.door .cap{position:absolute;left:0;right:0;top:var(--capy,88vh);transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:16px;margin:0;
- font:italic 400 clamp(20px,1.9vw,27px)/1.2 var(--N);color:#4A1A26;letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,238,218,.55),0 0 16px rgba(255,236,214,.8);pointer-events:none;transition:opacity .4s ease}
-.door .cap::before,.door .cap::after{content:"";width:clamp(26px,3vw,46px);height:1px;background:currentColor;opacity:.55}
-.door .cap span{animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.55}}
+.portal .gpetals{z-index:6;inset:0}
+.gpt{position:absolute;top:0;width:4.6%;height:100%;opacity:0;animation:fall var(--d,12s) linear var(--w,0s) infinite}
+.gpt img{display:block;width:100%;animation:flut var(--f,3.6s) ease-in-out infinite alternate}
+.gp1{left:12%;--d:13s;--w:.5s;--dx:260%}.gp2{left:70%;--d:15s;--w:4s;--dx:-200%;--f:4.2s}.gp3{left:36%;--d:12s;--w:7.5s;--dx:320%;--f:3.1s}
+.gp4{left:84%;--d:14s;--w:10s;--dx:-300%}.gp5{left:24%;--d:16s;--w:12.5s;--dx:180%;--f:4.6s}.gp6{left:58%;--d:13s;--w:2.2s;--dx:-150%;--f:3.3s}
+@keyframes fall{0%{transform:translate(0,4%);opacity:0}6%{opacity:.95}88%{opacity:.9}100%{transform:translate(var(--dx,200%),95%);opacity:0}}
+@keyframes flut{0%{transform:translateX(0) rotate(-20deg)}35%{transform:translateX(140%) rotate(35deg) scaleY(.7)}70%{transform:translateX(-50%) rotate(-5deg)}100%{transform:translateX(90%) rotate(60deg) scaleY(.85)}}
+.leafsh{position:absolute;inset:-8%;z-index:3;pointer-events:none;background:url(img/garden-shadows.webp) center/cover;mix-blend-mode:multiply;opacity:.5;animation:leafd 18s ease-in-out infinite alternate;transition:opacity .6s}
+@keyframes leafd{from{transform:translate(-1.6%,-1%) scale(1.03)}to{transform:translate(1.4%,1.2%) scale(1.06) rotate(.5deg)}}
+.door.open .leafsh{opacity:0}
+.gfgw{position:absolute;z-index:4;pointer-events:none;transform:translate3d(calc(var(--mx,0)*var(--px,-12px)),calc(var(--my,0)*-6px),0);transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.gfgw .gfg{display:block;height:100%;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 -4px 14px rgba(20,24,8,.25))}
+.gfl{left:-3vw;bottom:-3vh;height:86vh;--px:-16px}
+.gfl .gfg{transform-origin:0 100%;animation:swl 8s ease-in-out infinite alternate}
+.gfr{right:-3vw;bottom:-4vh;height:80vh;--px:-14px}
+.gfr .gfg{transform-origin:100% 100%;animation:swr 9.5s ease-in-out infinite alternate}
+.gfb{left:-2vw;width:104vw;bottom:-15vh;height:auto;--px:-8px}
+.gfb .gfg{width:100%;height:auto;animation:swb 7s ease-in-out infinite alternate}
+@keyframes swl{from{transform:rotate(-.9deg)}to{transform:rotate(.7deg)}}
+@keyframes swr{from{transform:rotate(.8deg)}to{transform:rotate(-.9deg)}}
+@keyframes swb{from{transform:skewX(-1.2deg)}to{transform:skewX(1deg)}}
+.bfly{position:absolute;left:0;top:0;z-index:5;width:clamp(30px,2.8vw,46px);pointer-events:none;animation:bpath 28s ease-in-out infinite;filter:drop-shadow(4px 8px 5px rgba(30,24,10,.3))}
+.bfly img{display:block;width:100%;animation:flap .2s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.22)}}
+@keyframes bpath{0%{transform:translate(22vw,44vh) rotate(-12deg)}14%{transform:translate(30vw,26vh) rotate(10deg)}28%{transform:translate(41vw,9vh) rotate(25deg)}40%{transform:translate(57vw,14vh) rotate(40deg)}52%{transform:translate(68vw,30vh) rotate(8deg)}64%{transform:translate(78vw,22vh) rotate(-20deg)}78%{transform:translate(62vw,7vh) rotate(-50deg)}90%{transform:translate(36vw,24vh) rotate(-30deg)}100%{transform:translate(22vw,44vh) rotate(-12deg)}}
+.door .cap{position:absolute;left:0;top:0;z-index:6;margin:0;white-space:nowrap;pointer-events:none;
+ font:400 clamp(26px,2.3vw,34px)/1.3 var(--S);color:#FFF4E2;letter-spacing:.01em;
+ text-shadow:0 1px 2px rgba(40,22,10,.75),0 0 18px rgba(40,22,10,.6),0 0 40px rgba(40,22,10,.35);transition:opacity .4s ease}
 .door .cap .touch{display:none}
-@media (hover:none){.door .cap .fine{display:none}.door .cap .touch{display:inline}}
-.door.open .cap{opacity:0}
+@media (hover:hover) and (pointer:fine){.door .cap{will-change:transform}}
+@media (hover:none),(pointer:coarse){.door .cap{left:0;right:0;top:var(--capy,86vh);transform:translateY(-50%);text-align:center}.door .cap span{animation:breathe 2.8s ease-in-out infinite}.door .cap .fine{display:none}.door .cap .touch{display:inline}}
+@keyframes breathe{50%{opacity:.6}}
+.door.open .cap,.door.open .bfly{opacity:0}
 @media (max-width:820px){
- .door{padding-bottom:13vh}
- .portal .fern{left:-12%;width:30%}
- .portal .jas{right:-11%;width:27%}
- .portal .dbell{left:84%;top:27%;width:12%}
- .portal .roses{left:2%;width:72%}
+ .gfl{height:46vh;left:-16vw;bottom:-3vh}
+ .gfr{height:42vh;right:-18vw;bottom:-3vh}
+ .gfb{bottom:-6vh}
+ .bfly{width:28px}
 }
-@media (prefers-reduced-motion:reduce){.portal .roses,.door .cap span{animation:none}.portal:hover .dbell .bs{animation:none}}
+@media (prefers-reduced-motion:reduce){.portal .garland,.lantern .ll,.lantern::after,.gpt,.gpt img,.leafsh,.gfg,.bfly,.bfly img,.door .cap span{animation:none}.gpt,.bfly{display:none}.portal:hover .dbell .bs{animation:none}}
 /* the room and cabinet */
 .room{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:auto 1fr;transform:scale(.62);transition:transform 1.7s cubic-bezier(.65,0,.3,1),opacity 1s ease}
 .room.lit{transform:none;opacity:1}
@@ -1035,7 +1063,7 @@ body{overflow-x:hidden;overflow-y:auto}
 
 <!-- the shop door -->
 <div class="door" id="door">
-<picture class="wall" id="wall" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="img/door-wall-tall.webp"><img src="img/door-wall-wide.webp" alt="" fetchpriority="high"></picture>
+<picture class="wall" id="wall" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="img/garden-scene-tall.webp"><img src="img/garden-scene-wide.webp" alt="" fetchpriority="high"></picture>
 <div class="portal" id="portal">
 <div class="hole" id="hole">
 <span class="spill" aria-hidden="true"></span>
@@ -1045,12 +1073,17 @@ body{overflow-x:hidden;overflow-y:auto}
 </div>
 <img class="frm" src="img/door-frame.webp" srcset="img/door-frame-s.webp 640w, img/door-frame.webp 1024w" sizes="(max-width:820px) 85vw, 38vw" fetchpriority="high" alt="A carved teak doorway with The Phulwari House on the fanlight">
 <button class="enter" id="enter" aria-label="Open the doors and enter The Phulwari House"></button>
-<img class="roses" src="img/door-roses.webp" alt="" aria-hidden="true">
+<img class="garland" src="img/garden-garland.webp" srcset="img/garden-garland-s.webp 560w, img/garden-garland.webp 1100w" sizes="(max-width:820px) 70vw, 40vw" alt="" aria-hidden="true">
+<span class="lantern" aria-hidden="true"><img class="lu" src="img/garden-lantern.webp" alt=""><img class="ll" src="img/garden-lantern-lit.webp" alt=""></span>
 <button class="dbell" id="bell" type="button" aria-label="Ring the bell"><img class="bt" src="img/door-bell-top.webp" alt=""><img class="bs" src="img/door-bell-swing.webp" alt=""></button>
-<img class="pot fern" src="img/door-fern.webp" alt="" aria-hidden="true">
-<img class="pot jas" src="img/door-jasmine.webp" alt="" aria-hidden="true">
+<span class="gpetals" aria-hidden="true"><span class="gpt gp1"><img src="img/garden-petal-2.webp" alt=""></span><span class="gpt gp2"><img src="img/garden-petal-4.webp" alt=""></span><span class="gpt gp3"><img src="img/garden-petal-6.webp" alt=""></span><span class="gpt gp4"><img src="img/garden-petal-3.webp" alt=""></span><span class="gpt gp5"><img src="img/garden-petal-8.webp" alt=""></span><span class="gpt gp6"><img src="img/garden-petal-5.webp" alt=""></span></span>
 </div>
-<p class="cap" aria-hidden="true"><span class="fine">Click the door to open</span><span class="touch">Tap the door to open</span></p>
+<div class="leafsh" aria-hidden="true"></div>
+<span class="gfgw gfl" aria-hidden="true"><img class="gfg" src="img/garden-roses-left.webp" srcset="img/garden-roses-left-s.webp 440w, img/garden-roses-left.webp 808w" sizes="(max-width:820px) 50vw, 30vw" alt=""></span>
+<span class="gfgw gfr" aria-hidden="true"><img class="gfg" src="img/garden-border-right.webp" srcset="img/garden-border-right-s.webp 440w, img/garden-border-right.webp 900w" sizes="(max-width:820px) 55vw, 36vw" alt=""></span>
+<span class="gfgw gfb" aria-hidden="true"><img class="gfg" src="img/garden-strip.webp" srcset="img/garden-strip-s.webp 900w, img/garden-strip.webp 1800w" sizes="104vw" alt=""></span>
+<span class="bfly" aria-hidden="true"><img src="img/garden-butterfly.webp" alt=""></span>
+<p class="cap" id="cap" aria-hidden="true"><span class="fine">Click the door to open</span><span class="touch">Tap the door to open</span></p>
 </div>
 
 <!-- the room -->
@@ -1409,19 +1442,34 @@ const bell=$('#bell'),ring=()=>{const c=ctx();c.resume();[[880,3.2,.14],[1324,2.
 bell.addEventListener('click',e=>{e.stopPropagation();try{ring()}catch(_){}if(calm)return;bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring')});
 bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
 
-/* the wall covers the screen, the door stands on its step, and the doorway stays open to the room behind */
-(()=>{const wall=$('#wall'),portal=$('#portal'),hole=$('#hole'),cap=$('#door .cap'),tallQ=matchMedia('(max-aspect-ratio: 4/5)');
+/* the garden fills the screen and the door is set into its stone niche */
+(()=>{const wall=$('#wall'),portal=$('#portal'),hole=$('#hole'),cap=$('#cap'),tallQ=matchMedia('(max-aspect-ratio: 4/5)');
+ const NICHE={wide:{iw:1536,ih:1024,l:630,r:982,t:200,b:732,z:1,at:.82,top:.14},tall:{iw:852,ih:1847,l:275,r:590,t:598,b:1220,z:1.22,at:.76,top:.12}};
+ let base=0,home=[0,0];
  function fit(){if(door.hidden||door.classList.contains('open'))return;
-  const tall=tallQ.matches,iw=tall?852:1536,ih=tall?1846:1024,f=tall?.8846:.8535;
-  const p=portal.getBoundingClientRect(),W=innerWidth,H=innerHeight,base=p.top+p.height*.96875;
-  const s=Math.max(W/iw,H/ih,base/(f*ih),(H-base)/((1-f)*ih)),w=iw*s,ht=ih*s,x=(W-w)/2,y=base-f*ht;
-  Object.assign(wall.style,{left:x+'px',top:y+'px',width:w+'px',height:ht+'px'});
+  const n=NICHE[tallQ.matches?'tall':'wide'],W=innerWidth,H=innerHeight,s=Math.max(W/n.iw,H/n.ih)*n.z,w=n.iw*s,h=n.ih*s,cx=(n.l+n.r)/2;
+  const x=Math.min(0,Math.max(W-w,W/2-cx*s)),y=Math.min(0,Math.max(H-h,H*n.at-n.b*s));
+  base=y+n.b*s;let vw=(n.r-n.l)*s*1.06,vh=vw*1.84;if(base-vh<H*n.top){vh=base-H*n.top;vw=vh/1.84}
+  const pw=vw/.789,ph=pw*1.5;
+  Object.assign(wall.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  Object.assign(portal.style,{left:(x+cx*s-pw*.49)+'px',top:(base-ph*.96875)+'px',width:pw+'px'});
   const r=hole.getBoundingClientRect();
   wall.style.setProperty('--hx',(r.left-x)+'px');wall.style.setProperty('--hy',(r.top-y)+'px');
   wall.style.setProperty('--hw',r.width+'px');wall.style.setProperty('--hh',r.height+'px');
-  cap.style.setProperty('--capy',(base+(H-base)*.6)+'px')}
+  door.style.setProperty('--capy',(base+(H-base)*.36)+'px');
+  home=[W/2,base+(H-base)*.36]}
  fit();addEventListener('resize',fit);tallQ.addEventListener&&tallQ.addEventListener('change',fit);
- document.fonts&&document.fonts.ready.then(fit)})();
+ document.fonts&&document.fonts.ready.then(fit);
+ /* the words follow the cursor; the plants in front lean away from it */
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ let tx=null,ty=0,cx=0,cy=0,cw=0,ch=0,on=true;
+ const place=()=>{cw=cap.offsetWidth;ch=cap.offsetHeight};place();document.fonts&&document.fonts.ready.then(place);
+ door.addEventListener('pointerleave',()=>{tx=null});
+ door.addEventListener('pointermove',e=>{if(!e.clientX&&!e.clientY)return;tx=e.clientX;ty=e.clientY;door.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));door.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
+ (function loop(){if(door.hidden)return;
+  const gx=tx===null?home[0]-cw/2:tx+22,gy=tx===null?home[1]-ch/2:ty+20;
+  if(!cx&&!cy||calm){cx=gx;cy=gy}else{cx+=(gx-cx)*.16;cy+=(gy-cy)*.16}
+  cap.style.transform=`translate(${Math.min(cx,innerWidth-cw-8)}px,${Math.min(cy,innerHeight-ch-6)}px)`;requestAnimationFrame(loop)})()})();
 /* lamp that follows the cursor */
 if(fine&&!calm){let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});(function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;glow.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})()}
 
