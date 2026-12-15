@@ -254,6 +254,8 @@ border-style:solid;border-width:.53em 1.56em;border-image:url(img/plaque.webp) 2
 :root.night .key img{filter:brightness(.8)}
 @keyframes hang{50%{transform:rotate(5deg)}}
 .key:hover{filter:brightness(1.2)}
+/* phones: a swinging image with a live shadow flickers in mobile browsers, so there the shadow is dropped and the key is drawn on its own layer */
+@media (hover:none),(pointer:coarse){.key .kk{filter:none;will-change:transform;backface-visibility:hidden}.key:hover{filter:none}}
 .hint{display:flex;align-items:center;justify-content:center;gap:18px;font:italic 400 18px var(--M);color:var(--muted);margin:18px 0 0}
 :root.night .hint{color:#cfd8c8}
 
