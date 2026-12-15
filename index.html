@@ -155,6 +155,8 @@ img{display:block;max-width:100%}
 .gfr .gfg{transform-origin:100% 100%;animation:swr 9.5s ease-in-out infinite alternate}
 @keyframes swl{from{transform:rotate(-.9deg)}to{transform:rotate(.7deg)}}
 @keyframes swr{from{transform:rotate(.8deg)}to{transform:rotate(-.9deg)}}
+/* phones: Safari flickers when big shadowed plants sway under a blended shadow layer, so there they stand still */
+@media (hover:none),(pointer:coarse){.gfgw{transform:none;transition:none}.gfgw .gfg{animation:none;filter:none}.leafsh{display:none}}
 .bfly{position:absolute;left:0;top:0;z-index:5;width:clamp(30px,2.8vw,46px);pointer-events:none;animation:bpath 28s ease-in-out infinite;filter:drop-shadow(4px 8px 5px rgba(30,24,10,.3))}
 .bfly img{display:block;width:100%;animation:flap .2s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.22)}}
