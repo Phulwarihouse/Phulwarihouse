@@ -23,6 +23,7 @@
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:300 500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Pinyon Script";src:url(fonts/pinyon.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 :root{color-scheme:light;
@@ -158,8 +159,8 @@ img{display:block;max-width:100%}
 .bfly img{display:block;width:100%;animation:flap .2s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.22)}}
 @keyframes bpath{0%{transform:translate(22vw,44vh) rotate(-12deg)}14%{transform:translate(30vw,26vh) rotate(10deg)}28%{transform:translate(41vw,9vh) rotate(25deg)}40%{transform:translate(57vw,14vh) rotate(40deg)}52%{transform:translate(68vw,30vh) rotate(8deg)}64%{transform:translate(78vw,22vh) rotate(-20deg)}78%{transform:translate(62vw,7vh) rotate(-50deg)}90%{transform:translate(36vw,24vh) rotate(-30deg)}100%{transform:translate(22vw,44vh) rotate(-12deg)}}
-.door .cap{position:absolute;left:0;right:0;top:var(--capy,86vh);transform:translateY(-50%);z-index:6;margin:0;text-align:center;white-space:nowrap;pointer-events:none;
- font:500 clamp(16px,1.35vw,20px)/1.3 system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:#FFF4E2;letter-spacing:.04em;
+.door .cap{position:absolute;left:0;right:0;bottom:max(22px,3.6vh);z-index:6;margin:0;text-align:center;white-space:nowrap;pointer-events:none;
+ font:500 clamp(12px,.95vw,14px)/1.3 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;color:#FFF4E2;letter-spacing:.16em;
  text-shadow:0 1px 2px rgba(40,22,10,.75),0 0 18px rgba(40,22,10,.6),0 0 40px rgba(40,22,10,.35);transition:opacity .4s ease}
 .door .cap span{animation:breathe 2.8s ease-in-out infinite}
 .door .cap .touch{display:none}
@@ -1451,7 +1452,6 @@ bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
   const r=hole.getBoundingClientRect();
   wall.style.setProperty('--hx',(r.left-x)+'px');wall.style.setProperty('--hy',(r.top-y)+'px');
   wall.style.setProperty('--hw',r.width+'px');wall.style.setProperty('--hh',r.height+'px');
-  door.style.setProperty('--capy',(base+(H-base)*.36)+'px');
   }
  fit();addEventListener('resize',fit);tallQ.addEventListener&&tallQ.addEventListener('change',fit);
  document.fonts&&document.fonts.ready.then(fit);
