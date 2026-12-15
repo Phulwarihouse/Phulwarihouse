@@ -32,3 +32,7 @@ python3 -m http.server
 ```
 
 Then open http://localhost:8000. If you open `index.html` straight from disk, the browser blocks the fonts from loading.
+
+## Ownership
+
+The design, illustrations and code in this repository are proprietary to The Phulwari House and are not licensed for reuse. See [LICENSE](LICENSE).
