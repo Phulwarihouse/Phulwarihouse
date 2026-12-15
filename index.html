@@ -109,6 +109,8 @@ img{display:block;max-width:100%}
 .door.zoom{transform:scale(var(--k,3))}
 .door.gone{opacity:0}
 :root:not(.entered) .glow{opacity:0}
+/* the cabinet stays hidden behind the closed door (some phone browsers let moving parts of it show through the garden) and appears as the door swings */
+.door:not(.open):not([hidden])~.room{visibility:hidden}
 
 /* the secret garden: a stone niche in an overgrown wall, the door set into it, roses over it, a lantern and a bell either side */
 .door{overflow:hidden;display:block;padding:0}
@@ -254,8 +256,8 @@ border-style:solid;border-width:.53em 1.56em;border-image:url(img/plaque.webp) 2
 :root.night .key img{filter:brightness(.8)}
 @keyframes hang{50%{transform:rotate(5deg)}}
 .key:hover{filter:brightness(1.2)}
-/* phones: a swinging image with a live shadow flickers in mobile browsers, so there the shadow is dropped and the key is drawn on its own layer */
-@media (hover:none),(pointer:coarse){.key .kk{filter:none;will-change:transform;backface-visibility:hidden}.key:hover{filter:none}}
+/* phones: a swinging image with a live shadow flickers in mobile browsers, so there the shadow is dropped and the key is kept simple */
+@media (hover:none),(pointer:coarse){.key .kk{filter:none}.key:hover{filter:none}}
 .hint{display:flex;align-items:center;justify-content:center;gap:18px;font:italic 400 18px var(--M);color:var(--muted);margin:18px 0 0}
 :root.night .hint{color:#cfd8c8}
 
