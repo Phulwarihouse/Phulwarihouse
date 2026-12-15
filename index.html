@@ -114,7 +114,7 @@ img{display:block;max-width:100%}
 .door{overflow:hidden;display:block;padding:0}
 .portal{position:absolute;left:calc(50% - 160px);top:18vh;width:320px;height:auto;max-width:none;aspect-ratio:1024/1536;z-index:2}
 .hole{box-shadow:none}
-.wall{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#5F573C;pointer-events:none;
+.wall{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#55643F;pointer-events:none;
  -webkit-mask:linear-gradient(#000 0 0) var(--hx,-9px) var(--hy,-9px)/var(--hw,1px) var(--hh,1px) no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
  mask:linear-gradient(#000 0 0) var(--hx,-9px) var(--hy,-9px)/var(--hw,1px) var(--hh,1px) no-repeat,linear-gradient(#000 0 0);mask-composite:exclude}
 .wall img{display:block;width:100%;height:100%}
@@ -166,13 +166,6 @@ img{display:block;max-width:100%}
 .door .cap .touch{display:none}
 @media (hover:none),(pointer:coarse){.door .cap .fine{display:none}.door .cap .touch{display:inline}}
 @keyframes breathe{50%{opacity:.6}}
-/* full-screen layers reach the very bottom of the phone screen, under Safari's floating toolbar */
-@supports (height:100lvh){
- .door{bottom:auto;height:100lvh}
- .door .cap{bottom:calc(100lvh - 100dvh + max(22px,3.6vh))}
- @media(max-width:820px){.page{bottom:auto;height:calc(100lvh - 2 * clamp(10px,2.4vw,28px))}.page::after{content:"";display:block;height:calc(100lvh - 100svh)}}
-}
-@media(max-aspect-ratio:4/5){.wall{background:#82694D}}
 .door.open .cap,.door.open .bfly{opacity:0}
 @media (max-width:820px){
  .gfl{height:46vh;left:-16vw;bottom:-3vh}
@@ -944,12 +937,10 @@ body.stamping .stamper.live:not(.off){opacity:1}
 
 @media(max-width:820px){
 html{overflow-x:clip}
-/* the page itself scrolls on phones, so it runs on under Safari's floating toolbar instead of stopping above it */
-html,body{height:auto}
-body{overflow-x:clip;overflow-y:visible}
+body{overflow-x:hidden;overflow-y:auto}
 .hint{display:block;text-align:center;text-wrap:balance;font-size:17px;line-height:1.35;max-width:22em;margin:18px auto 0;padding:0 8px}
 .hint::before,.hint::after{display:none}
-.room{position:relative;min-height:100vh}
+.room{position:relative;min-height:100%}
 .stage{overflow:visible;padding-bottom:48px}
 .cab{width:min(440px,100%)}
 .cell{width:34.13%;height:17.53%;padding-bottom:26px}
@@ -1452,7 +1443,7 @@ bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
  const NICHE={wide:{iw:1536,ih:1024,l:630,r:982,t:200,b:732,z:1,at:.82,top:.14},tall:{iw:852,ih:1847,l:275,r:590,t:598,b:1220,z:1.22,at:.76,top:.12}};
  let base=0;
  function fit(){if(door.hidden||door.classList.contains('open'))return;
-  const n=NICHE[tallQ.matches?'tall':'wide'],W=innerWidth,H=door.clientHeight||innerHeight,s=Math.max(W/n.iw,H/n.ih)*n.z,w=n.iw*s,h=n.ih*s,cx=(n.l+n.r)/2;
+  const n=NICHE[tallQ.matches?'tall':'wide'],W=innerWidth,H=innerHeight,s=Math.max(W/n.iw,H/n.ih)*n.z,w=n.iw*s,h=n.ih*s,cx=(n.l+n.r)/2;
   const x=Math.min(0,Math.max(W-w,W/2-cx*s)),y=Math.min(0,Math.max(H-h,H*n.at-n.b*s));
   base=y+n.b*s;let vw=(n.r-n.l)*s*1.06,vh=vw*1.84;if(base-vh<H*n.top){vh=base-H*n.top;vw=vh/1.84}
   const pw=vw/.789,ph=pw*1.5;
