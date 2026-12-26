@@ -5,7 +5,9 @@
 <!-- (c) The Phulwari House, Bhopal. All rights reserved. This design, its illustrations and its code are proprietary to The Phulwari House and are not licensed for copying, reuse or adaptation. Original: https://thephulwarihouse.com -->
 <meta name="copyright" content="The Phulwari House, Bhopal. All rights reserved.">
 <meta name="author" content="The Phulwari House">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* iPhone: the scenes run on behind Safari's clock and address bar */
+(()=>{const u=navigator.userAgent,m=/iPhone|iPod/.test(u)&&+(u.match(/Version\/(\d+)/)||[])[1]>=26&&top===self&&'b';if(m)document.documentElement.classList.add('bleed','bleed-'+m)})()</script>
 <title>The Phulwari House Shop</title>
 <meta name="claude:search" content="Prototype of The Phulwari House website as a cabinet of curiosities. Visitors open a shop door, then click illustrated objects in a cabinet (an ink bottle, a ribboned box, a specimen drawer, a bell jar, a seed packet, a sealed envelope) and each zooms open into a page about the studio's services, work, process or contact letter. Warm White, sage, rose coral and plum, flat illustrations with fine ink lines.">
 <meta name="description" content="The Phulwari House is an independent creative studio in Bhopal: communication design, reports, pitch decks and brand identity, and bespoke events and celebrations.">
@@ -126,12 +128,12 @@ img{display:block;max-width:100%}
 .wall img{display:block;width:100%;height:100%}
 .frm{filter:drop-shadow(10px 10px 14px rgba(40,30,12,.42))}
 .portal .garland,.portal .lantern,.portal .dbell,.portal .gpetals{position:absolute;pointer-events:none}
-.portal .garland{z-index:5;left:-22.5%;top:-16.5%;width:145%;max-width:none;transform-origin:50% 8%;filter:drop-shadow(6px 10px 8px rgba(30,30,10,.32));animation:gsw 9s ease-in-out infinite alternate}
-@keyframes gsw{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
-.portal .lantern{z-index:6;left:-8%;top:27%;width:14%;aspect-ratio:420/960;filter:drop-shadow(8px 8px 7px rgba(40,24,10,.38))}
+.portal .garland{z-index:5;left:-22.5%;top:-16.5%;width:145%;max-width:none;transform-origin:50% 8%;filter:drop-shadow(6px 10px 8px rgba(30,30,10,.32))}
+.portal .lantern{z-index:6;left:-8%;top:27%;width:14%;aspect-ratio:420/960}
+.lantern .lu{filter:drop-shadow(8px 8px 7px rgba(40,24,10,.38))}
 .lantern img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lantern .ll{animation:candle 4.2s ease-in-out infinite}
-.lantern::after{content:"";position:absolute;left:-90%;right:-90%;top:30%;height:80%;background:radial-gradient(closest-side,rgba(255,200,120,.42),rgba(255,200,120,0));mix-blend-mode:screen;animation:candle 4.2s ease-in-out infinite}
+.lantern::after{content:"";position:absolute;left:-90%;right:-90%;top:30%;height:80%;background:radial-gradient(closest-side,rgba(255,200,120,.42),rgba(255,200,120,0));animation:candle 4.2s ease-in-out infinite}
 @keyframes candle{0%,100%{opacity:1}18%{opacity:.82}24%{opacity:.97}47%{opacity:.86}63%{opacity:1}78%{opacity:.8}86%{opacity:.94}}
 .portal .dbell{left:91.5%;top:29%;width:14.5%;aspect-ratio:260/535;filter:drop-shadow(8px 7px 6px rgba(60,30,12,.32))}
 .portal .dbell{pointer-events:auto;z-index:7;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -150,11 +152,12 @@ img{display:block;max-width:100%}
 .gp4{left:84%;--d:14s;--w:10s;--dx:-300%}.gp5{left:24%;--d:16s;--w:12.5s;--dx:180%;--f:4.6s}.gp6{left:58%;--d:13s;--w:2.2s;--dx:-150%;--f:3.3s}
 @keyframes fall{0%{transform:translate(0,4%);opacity:0}6%{opacity:.95}88%{opacity:.9}100%{transform:translate(var(--dx,200%),95%);opacity:0}}
 @keyframes flut{0%{transform:translateX(0) rotate(-20deg)}35%{transform:translateX(140%) rotate(35deg) scaleY(.7)}70%{transform:translateX(-50%) rotate(-5deg)}100%{transform:translateX(90%) rotate(60deg) scaleY(.85)}}
-.leafsh{position:absolute;inset:-8%;z-index:3;pointer-events:none;background:url(img/garden-shadows.webp) center/cover;mix-blend-mode:multiply;opacity:.5;animation:leafd 18s ease-in-out infinite alternate;transition:opacity .6s}
-@keyframes leafd{from{transform:translate(-1.6%,-1%) scale(1.03)}to{transform:translate(1.4%,1.2%) scale(1.06) rotate(.5deg)}}
+/* the cabinet waits, still, until the door is opened */
+html:not(.entered) .room *{animation-play-state:paused!important}
+.leafsh{position:absolute;inset:-8%;z-index:3;pointer-events:none;background:url(img/garden-shadows-a.webp) center/cover;opacity:.5;transform:scale(1.04);transition:opacity .6s}
 .door.open .leafsh{opacity:0}
 .gfgw{position:absolute;z-index:4;pointer-events:none;transform:translate3d(calc(var(--mx,0)*var(--px,-12px)),calc(var(--my,0)*-6px),0);transition:transform .9s cubic-bezier(.2,.7,.3,1)}
-.gfgw .gfg{display:block;height:100%;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 -4px 14px rgba(20,24,8,.25))}
+.gfgw .gfg{display:block;height:100%;width:auto;transform-origin:50% 100%}
 .gfl{left:-3vw;bottom:-3vh;height:86vh;--px:-16px}
 .gfl .gfg{transform-origin:0 100%;animation:swl 8s ease-in-out infinite alternate}
 .gfr{right:-3vw;bottom:-4vh;height:80vh;--px:-14px}
@@ -163,7 +166,7 @@ img{display:block;max-width:100%}
 @keyframes swr{from{transform:rotate(.8deg)}to{transform:rotate(-.9deg)}}
 /* phones: Safari flickers when big shadowed plants sway under a blended shadow layer, so there they stand still */
 @media (hover:none),(pointer:coarse){.gfgw{transform:none;transition:none}.gfgw .gfg{animation:none;filter:none}.leafsh{display:none}.gap{animation:none;opacity:.6;box-shadow:none;height:4px;background:linear-gradient(rgba(255,215,154,0),#ffd79a 60%,rgba(255,215,154,.6))}}
-.bfly{position:absolute;left:0;top:0;z-index:5;width:clamp(30px,2.8vw,46px);pointer-events:none;animation:bpath 28s ease-in-out infinite;filter:drop-shadow(4px 8px 5px rgba(30,24,10,.3))}
+.bfly{position:absolute;left:0;top:0;z-index:5;width:clamp(30px,2.8vw,46px);pointer-events:none;animation:bpath 28s ease-in-out infinite}
 .bfly img{display:block;width:100%;animation:flap .2s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.22)}}
 @keyframes bpath{0%{transform:translate(22vw,44vh) rotate(-12deg)}14%{transform:translate(30vw,26vh) rotate(10deg)}28%{transform:translate(41vw,9vh) rotate(25deg)}40%{transform:translate(57vw,14vh) rotate(40deg)}52%{transform:translate(68vw,30vh) rotate(8deg)}64%{transform:translate(78vw,22vh) rotate(-20deg)}78%{transform:translate(62vw,7vh) rotate(-50deg)}90%{transform:translate(36vw,24vh) rotate(-30deg)}100%{transform:translate(22vw,44vh) rotate(-12deg)}}
@@ -977,6 +980,54 @@ body{overflow-x:hidden;overflow-y:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .glow{display:none}
 }
+
+/* ---------- iPhone: every scene runs on past the visible screen, behind Safari's clock and address bar.
+   Paper colours are drawn as gradients here: Safari paints a flat band wherever an edge layer has a background-color. ---------- */
+html.bleed{--bt:64px;--bb:120px}
+html.bleed body{transition:none}
+html.bleed .door,html.bleed .room,html.bleed .vignette,html.bleed .veil,html.bleed .page.scene{top:calc(var(--bt)*-1);bottom:calc(var(--bb)*-1)}
+html.bleed .wall{background:none}
+html.bleed .door .cap{bottom:calc(max(22px,3.6vh) + var(--bb))}
+html.bleed .gfl{height:calc(38vh + var(--bb));left:-22vw}
+html.bleed .gfr{height:calc(36vh + var(--bb));right:-24vw}
+html.bleed .room{box-sizing:border-box;padding:var(--bt) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+html.bleed .stage{padding-bottom:calc(28px + var(--bb))}
+html.bleed .page.scene,html.bleed .page.scene.n1{background:linear-gradient(#F6EEDD,#F6EEDD)}
+html.bleed .page.scene .desk{height:calc(100vh + var(--bt) + var(--bb));margin-bottom:calc((100vh + var(--bt) + var(--bb))*-1);background:url(img/n1-paper.webp) center/cover}
+html.bleed .page.scene .x{padding-top:calc(12px + var(--bt))}
+html.bleed .page.scene::after{content:"";display:block;height:var(--bb)}
+/* where Safari insists on a flat colour, it is the colour of the scene beside it */
+html.bleed body:has(.door:not(.open):not([hidden])){background:#4A4820}
+html.bleed body:has(.page.scene:not([hidden]):not(.enter)){background:#F5E8D4}
+html.bleed.night body:has(.page.scene:not([hidden]):not(.enter)){background:#BFB5A5}
+/* the scenes belong to the page itself, which rests scrolled just past its top */
+html.bleed-b{height:auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none}
+html.bleed-b body{position:relative;height:calc(100vh + var(--bt));overflow:clip}
+html.bleed-b :is(.door,.room,.vignette,.veil,.page.scene){position:absolute;top:0;bottom:0}
+html.bleed .door .cap{text-shadow:0 1px 3px rgba(20,16,6,.95),0 0 12px rgba(20,16,6,.8)}
+html.bleed-b body{height:calc(100vh + var(--bt) + 90px);min-height:calc(100svh + var(--bt) + 130px)}
+/* nothing may stay pinned to the screen's edges, or Safari paints its band again */
+html.bleed-b :is(.glow,.breeze){position:absolute}
+html.bleed-b .glow,html.bleed-b body:not(.stamping) .stamper{display:none}
+html.bleed-b .breeze{top:var(--bt);bottom:auto;height:100svh}
+html.bleed-b :is(.door,.bar){touch-action:none}
+html.bleed-b :is(.stage,.page){overscroll-behavior:contain}
+/* the cabinet scrolls as one ordinary page; the door and the opened pages are screen-sized sheets laid over it */
+html.bleed-b{--sheet:calc(100svh + var(--bt) + 130px)}
+html.bleed-b body{height:auto;min-height:var(--sheet)}
+html.bleed-b body .room.room{position:relative;bottom:auto;min-height:var(--sheet);grid-template-rows:auto auto;align-content:start}
+html.bleed-b .stage{overflow:visible;padding-bottom:24px}
+html.bleed-b .vignette{display:none}
+html.bleed-b .door{bottom:auto;height:var(--sheet)}
+html.bleed-b .page.scene{top:var(--sy,0px);bottom:auto;height:var(--sheet)}
+html.bleed-b .page:not(.scene){position:absolute;top:calc(var(--sy,0px) + var(--bt) + 10px);bottom:auto;height:calc(100svh - 20px)}
+html.bleed-b .breeze{top:calc(var(--sy,0px) + var(--bt))}
+html.bleed-b .bar{touch-action:auto}
+/* the paper is the sheet's own background, which stays still without being pinned */
+html.bleed-b .page.scene,html.bleed-b .page.scene.n1{background:url(img/n1-paper.webp) center/cover}
+html.bleed-b.night .page.scene,html.bleed-b.night .page.scene.n1{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.22)),url(img/n1-paper.webp) center/cover}
+html.bleed-b .page.scene .desk{position:absolute;left:0;right:0;top:0;height:var(--sheet);margin:0;background:none;filter:none}
+html.bleed-b .page .x{position:relative}
 </style>
 </head>
 <body>
@@ -1083,7 +1134,7 @@ body{overflow-x:hidden;overflow-y:auto}
 <img class="garland" src="img/garden-garland.webp" srcset="img/garden-garland-s.webp 560w, img/garden-garland.webp 1100w" sizes="(max-width:820px) 70vw, 40vw" alt="" aria-hidden="true">
 <span class="lantern" aria-hidden="true"><img class="lu" src="img/garden-lantern.webp" alt=""><img class="ll" src="img/garden-lantern-lit.webp" alt=""></span>
 <button class="dbell" id="bell" type="button" aria-label="Ring the bell"><img class="bt" src="img/door-bell-top.webp" alt=""><img class="bs" src="img/door-bell-swing.webp" alt=""></button>
-<span class="gpetals" aria-hidden="true"><span class="gpt gp1"><img src="img/garden-petal-2.webp" alt=""></span><span class="gpt gp2"><img src="img/garden-petal-4.webp" alt=""></span><span class="gpt gp3"><img src="img/garden-petal-6.webp" alt=""></span><span class="gpt gp4"><img src="img/garden-petal-3.webp" alt=""></span><span class="gpt gp5"><img src="img/garden-petal-8.webp" alt=""></span><span class="gpt gp6"><img src="img/garden-petal-5.webp" alt=""></span></span>
+<span class="gpetals" aria-hidden="true"><span class="gpt gp1"><img src="img/garden-petal-2.webp" alt=""></span><span class="gpt gp2"><img src="img/garden-petal-4.webp" alt=""></span><span class="gpt gp3"><img src="img/garden-petal-6.webp" alt=""></span><span class="gpt gp6"><img src="img/garden-petal-5.webp" alt=""></span></span>
 </div>
 <div class="leafsh" aria-hidden="true"></div>
 <span class="gfgw gfl" aria-hidden="true"><img class="gfg" src="img/garden-roses-left.webp" srcset="img/garden-roses-left-s.webp 440w, img/garden-roses-left.webp 808w" sizes="(max-width:820px) 50vw, 30vw" alt=""></span>
@@ -1414,6 +1465,15 @@ I&rsquo;d like your help with <select class="fl" id="kd" aria-label="What it is 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
 const door=$('#door'),room=$('#room'),glow=$('#glow');
+const bleed=document.documentElement.classList.contains('bleed'),bleedB=document.documentElement.classList.contains('bleed-b'),BT=bleed?64:0;
+/* where a full-screen layer's own top sits on the visible screen */
+const topOf=e=>e.offsetTop-(bleedB&&getComputedStyle(e).position!=='fixed'?scrollY:0);
+let pageY=BT;
+if(bleedB){history.scrollRestoration='manual';const rest=()=>scrollTo(0,BT);rest();addEventListener('load',rest);addEventListener('pageshow',rest);
+ /* if a finger nudges the whole scene, it settles back into place (never while someone is typing) */
+ let t=0,held=false;const settle=()=>{clearTimeout(t);t=setTimeout(()=>{const y=current?pageY:door.hidden?Math.max(BT,scrollY):BT;if(!held&&Math.abs(scrollY-y)>1&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))scrollTo({top:y,behavior:calm?'auto':'smooth'})},160)};
+ addEventListener('scroll',settle,{passive:true});addEventListener('focusout',settle);
+ addEventListener('touchstart',()=>{held=true},{passive:true});['touchend','touchcancel'].forEach(e=>addEventListener(e,()=>{held=false;settle()},{passive:true}))}
 
 /* sound, off by default, made in the browser */
 let ac=null,soundOn=false;
@@ -1445,12 +1505,12 @@ function enter(){
   door.classList.add('open');
   setTimeout(()=>{
     const r=hole.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    door.style.transformOrigin=cx+'px '+cy+'px';room.style.transformOrigin=cx+'px '+cy+'px';
+    door.style.transformOrigin=cx+'px '+(cy-topOf(door))+'px';room.style.transformOrigin=cx+'px '+(cy-topOf(room))+'px';
     door.style.setProperty('--k',(Math.max(innerWidth/r.width,innerHeight/r.height)*1.25).toFixed(3));
     door.classList.add('zoom');room.classList.add('lit');show();
   },900);
   setTimeout(()=>door.classList.add('gone'),2300);
-  setTimeout(()=>{door.hidden=true;room.style.transformOrigin='';const first=$('#cabinet .obj');first&&first.focus({preventScroll:true})},2900);
+  setTimeout(()=>{door.hidden=true;room.style.transformOrigin='';const first=$('#cabinet .obj');first&&first.focus({preventScroll:true});fetchAhead()},2900);
 }
 $('#enter').addEventListener('click',enter);
 $('#enter').addEventListener('mouseenter',()=>play('bell'));
@@ -1464,23 +1524,24 @@ bell.addEventListener('animationend',()=>bell.classList.remove('ring'));
  const NICHE={wide:{iw:1536,ih:1024,l:630,r:982,t:200,b:732,z:1,at:.82,top:.14},tall:{iw:852,ih:1847,l:275,r:590,t:598,b:1220,z:1.22,at:.76,top:.12}};
  let base=0;
  function fit(){if(door.hidden||door.classList.contains('open'))return;
-  const n=NICHE[tallQ.matches?'tall':'wide'],W=innerWidth,H=innerHeight,s=Math.max(W/n.iw,H/n.ih)*n.z,w=n.iw*s,h=n.ih*s,cx=(n.l+n.r)/2;
-  const x=Math.min(0,Math.max(W-w,W/2-cx*s)),y=Math.min(0,Math.max(H-h,H*n.at-n.b*s));
-  base=y+n.b*s;let vw=(n.r-n.l)*s*1.06,vh=vw*1.84;if(base-vh<H*n.top){vh=base-H*n.top;vw=vh/1.84}
+  const n=NICHE[tallQ.matches?'tall':'wide'],W=innerWidth,H=bleed?door.clientHeight:innerHeight,V=innerHeight,s=Math.max(W/n.iw,H/n.ih)*n.z,w=n.iw*s,h=n.ih*s,cx=(n.l+n.r)/2;
+  const x=Math.min(0,Math.max(W-w,W/2-cx*s)),y=Math.min(0,Math.max(H-h,BT+V*n.at-n.b*s));
+  base=y+n.b*s;let vw=(n.r-n.l)*s*1.06,vh=vw*1.84;if(base-vh<BT+V*n.top){vh=base-BT-V*n.top;vw=vh/1.84}
   const pw=vw/.789,ph=pw*1.5;
   Object.assign(wall.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   Object.assign(portal.style,{left:(x+cx*s-pw*.49)+'px',top:(base-ph*.96875)+'px',width:pw+'px'});
   const r=hole.getBoundingClientRect();
-  wall.style.setProperty('--hx',(r.left-x)+'px');wall.style.setProperty('--hy',(r.top-y)+'px');
+  wall.style.setProperty('--hx',(r.left-x)+'px');wall.style.setProperty('--hy',(r.top-topOf(door)-y)+'px');
   wall.style.setProperty('--hw',r.width+'px');wall.style.setProperty('--hh',r.height+'px');
   }
  fit();addEventListener('resize',fit);tallQ.addEventListener&&tallQ.addEventListener('change',fit);
  document.fonts&&document.fonts.ready.then(fit);
  /* the plants in front lean away from the cursor */
  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- door.addEventListener('pointermove',e=>{door.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));door.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))})})();
+ const plants=[...door.querySelectorAll('.gfgw')];let pr=0,pe=null;
+ door.addEventListener('pointermove',e=>{pe=e;if(!pr)pr=requestAnimationFrame(()=>{pr=0;const x=(pe.clientX/innerWidth*2-1).toFixed(3),y=(pe.clientY/innerHeight*2-1).toFixed(3);plants.forEach(p=>{p.style.setProperty('--mx',x);p.style.setProperty('--my',y)})})})})();
 /* lamp that follows the cursor */
-if(fine&&!calm){let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});(function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;glow.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)})()}
+if(fine&&!calm){let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;let gr=0;const loop=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;glow.style.transform=`translate(${x}px,${y}px)`;gr=Math.abs(tx-x)+Math.abs(ty-y)>.3?requestAnimationFrame(loop):0};addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!gr)gr=requestAnimationFrame(loop)},{passive:true});loop()}
 
 /* catalogue */
 const cat=$('#cat'),catBtn=$('#catBtn');
@@ -1632,11 +1693,11 @@ function drawn(img){const r=img.getBoundingClientRect(),na=(img.naturalWidth||1)
   if(r.width/r.height>na){const w=r.height*na;return {x:r.left+(r.width-w)/2,y:r.top,w,h:r.height}}
   const h=r.width/na;return {x:r.left,y:r.top+r.height-h,w:r.width,h}}
 function lamp(o){const c=(o.closest('.cell')||o).getBoundingClientRect();
-  veil.style.setProperty('--x',c.left+c.width/2+'px');veil.style.setProperty('--y',c.top+c.height*.55+'px');
+  veil.style.setProperty('--x',c.left+c.width/2+'px');veil.style.setProperty('--y',c.top-topOf(veil)+c.height*.55+'px');
   veil.style.setProperty('--rx',Math.max(70,c.width*.78)+'px');veil.style.setProperty('--ry',Math.max(90,c.height*.72)+'px')}
 /* where the emblem will rest once the sheet has settled (its layout box, ignoring the page's own motion) */
 function restOf(e,p){let x=0,y=0,n=e;while(n&&n!==p){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}
-  const cs=getComputedStyle(p);return {x:parseFloat(cs.left)+p.clientLeft+x,y:parseFloat(cs.top)+p.clientTop+y-p.scrollTop,w:e.offsetWidth,h:e.offsetHeight}}
+  const cs=getComputedStyle(p);return {x:parseFloat(cs.left)+p.clientLeft+x,y:(bleed?topOf(p):parseFloat(cs.top))+p.clientTop+y-p.scrollTop,w:e.offsetWidth,h:e.offsetHeight}}
 function emblemOf(p,img){const land=p.querySelector('[data-land]');if(land)return land;
   let t=p.querySelector('.x .tag'),e=t&&t.querySelector('.emb');
   if(t&&!e){e=document.createElement('img');e.className='emb';e.alt='';t.prepend(e)}
@@ -1689,8 +1750,10 @@ function wake(p){if(!p||p.dataset.woke)return;p.dataset.woke=1;
   p.querySelectorAll('[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}
 document.querySelectorAll('[data-open]').forEach(o=>['pointerenter','focus','touchstart'].forEach(ev=>
   o.addEventListener(ev,()=>{wake(document.getElementById('p-'+o.dataset.open));if(innerWidth>820&&!o.dataset.big){o.dataset.big=1;o.querySelectorAll('img[srcset]').forEach(i=>{const x=new Image();x.src=i.src})}},{passive:true})));
-addEventListener('load',()=>setTimeout(()=>{const ps=[...document.querySelectorAll('section.page')];
-  (function next(){const p=ps.shift();if(!p)return;wake(p);setTimeout(next,1200)})()},2500));
+/* once inside, fetch only the picture each object turns into, one at a time; the rest of a page waits until it is wanted */
+let ahead=0;function fetchAhead(){if(ahead)return;ahead=1;if(navigator.connection&&navigator.connection.saveData)return;
+  const us=[...document.querySelectorAll('section.page [data-land][data-src]')].map(i=>i.dataset.src);
+  (function next(){const u=us.shift();if(!u)return;const i=new Image();i.onload=i.onerror=next;i.src=u})()}
 function openPage(id,from){
   const p=$('#p-'+id);if(!p)return;wake(p);
   const wasInside=inside;
@@ -1700,7 +1763,7 @@ function openPage(id,from){
   const prev=current&&current!==p?current:null;
   origin=from||$(`#cabinet [data-open="${id}"]`)||$('.key');
   const img=picOf(origin),emb=emblemOf(p,img);
-  play(sounds[id]||'paper');current=p;
+  play(sounds[id]||'paper');if(bleedB&&!prev){pageY=Math.max(BT,scrollY);document.documentElement.style.setProperty('--sy',pageY-BT+'px');document.body.style.minHeight=`calc(var(--sheet) + ${pageY-BT}px)`}current=p;
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   const show=d=>{p.classList.add('enter','snap','play');p.hidden=false;p.scrollTop=0;
     void p.offsetWidth;p.classList.remove('snap');later(()=>p.classList.remove('enter'),d)};
@@ -1748,7 +1811,7 @@ function closePage(){
   stopFx();
   const o=origin||$('#cabinet');const img=picOf(o),emb=p.querySelector('[data-land]')||p.querySelector('.x .emb');
   history.replaceState(null,'',location.pathname+location.search);
-  const finish=()=>{hideBridge();release();p.hidden=true;p.classList.remove('play','enter','over');
+  const finish=()=>{hideBridge();release();p.hidden=true;if(!current)document.body.style.minHeight='';p.classList.remove('play','enter','over');
     $('#post').classList.remove('sealed');o&&o.focus({preventScroll:true})};
   lamp(o);
   if(calm||!img||!img.offsetWidth){p.classList.add('enter');veil.classList.remove('on');later(finish,calm?320:650);return}
